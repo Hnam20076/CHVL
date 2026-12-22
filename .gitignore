@@ -1,0 +1,8 @@
+# Không đẩy 2 cuốn giáo trình PDF nặng (>100 MB) và ảnh bảng gốc chưa cắt nền
+Học Tài Liệu/
+Ảnh đã giải/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
