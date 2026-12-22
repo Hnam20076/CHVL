@@ -2,18 +2,30 @@
 (function () {
   const DATASETS = {
     clt: window.CLT_DATA,
-    sbvl: window.SBVL_DATA
+    sbvl: window.SBVL_DATA,
+    vlu: window.VLU_DATA
   };
   const EXAMPLES = {
     clt: window.CLT_EXAMPLES || [],
-    sbvl: window.SBVL_EXAMPLES || []
+    sbvl: window.SBVL_EXAMPLES || [],
+    vlu: window.VLU_EXAMPLES || []
+  };
+  const SVG_VLU = {
+    'vlu-01': window.SVG_CLT && window.SVG_CLT['clt-ch01'],
+    'vlu-02': window.SVG_CLT && window.SVG_CLT['clt-ch02'],
+    'vlu-03': window.SVG_CLT && window.SVG_CLT['clt-ch05'],
+    'vlu-07': window.SVG_SBVL && window.SVG_SBVL['sbvl-ch02'],
+    'vlu-09': window.SVG_SBVL && window.SVG_SBVL['sbvl-ch06'],
+    'vlu-10': window.SVG_SBVL && window.SVG_SBVL['sbvl-ch09'],
+    'vlu-11': window.SVG_SBVL && window.SVG_SBVL['sbvl-ch07']
   };
   const SVGS = {
     clt: window.SVG_CLT,
-    sbvl: window.SVG_SBVL
+    sbvl: window.SVG_SBVL,
+    vlu: SVG_VLU
   };
-  const MANIFEST = window.FIGURES_MANIFEST || { clt: [], sbvl: [] };
-  const EX_PAGES = window.EXERCISES_MANIFEST || { clt: [], sbvl: [] };
+  const MANIFEST = window.FIGURES_MANIFEST || { clt: [], sbvl: [], vlu: [] };
+  const EX_PAGES = window.EXERCISES_MANIFEST || { clt: [], sbvl: [], vlu: [] };
 
   const el = {
     bookTabs: document.querySelectorAll('[data-book-tab]'),
@@ -113,8 +125,16 @@
       btn.setAttribute('aria-selected', String(active));
     });
 
+    const vluOnlyTabs = ['ly-thuyet', 'tom-tat', 'bai-tap-mau'];
+    if (bookId === 'vlu' && !vluOnlyTabs.includes(state.activeSubTab)) {
+      AppStore.update({ activeSubTab: 'ly-thuyet' });
+    }
+
     el.subTabs.forEach((btn) => {
-      const active = btn.dataset.subtab === state.activeSubTab;
+      const st = btn.dataset.subtab;
+      const hideForVlu = bookId === 'vlu' && !vluOnlyTabs.includes(st);
+      btn.hidden = hideForVlu;
+      const active = st === state.activeSubTab;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });

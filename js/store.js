@@ -3,7 +3,8 @@ window.AppStore = (function () {
   const KEYS = {
     activeBook: 'mech_active_book_v1',
     clt: 'mech_state_clt_v1',
-    sbvl: 'mech_state_sbvl_v1'
+    sbvl: 'mech_state_sbvl_v1',
+    vlu: 'mech_state_vlu_v1'
   };
 
   function defaultBookState() {
@@ -62,12 +63,13 @@ window.AppStore = (function () {
   let activeBook = 'clt';
   try {
     const saved = localStorage.getItem(KEYS.activeBook);
-    if (saved === 'clt' || saved === 'sbvl') activeBook = saved;
+    if (saved === 'clt' || saved === 'sbvl' || saved === 'vlu') activeBook = saved;
   } catch (_) {}
 
   const books = {
     clt: loadBookState('clt'),
-    sbvl: loadBookState('sbvl')
+    sbvl: loadBookState('sbvl'),
+    vlu: loadBookState('vlu')
   };
 
   return {
@@ -75,7 +77,7 @@ window.AppStore = (function () {
     getState: (bookId) => books[bookId || activeBook],
 
     switchBook(nextBook) {
-      if (nextBook !== 'clt' && nextBook !== 'sbvl') return;
+      if (nextBook !== 'clt' && nextBook !== 'sbvl' && nextBook !== 'vlu') return;
       if (nextBook === activeBook) return;
       // Save current scroll position of current book & subtab before leaving
       const cur = books[activeBook];
